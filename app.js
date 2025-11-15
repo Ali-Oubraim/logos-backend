@@ -17,7 +17,7 @@ const statisticRouter = require("./routes/statisticRouter");
 const app = express();
 app.use(
   cors({
-    origin: "*",
+    origin: process.env.CORS_ORIGINS.split(",").map((url) => url.trim()),
     credentials: true,
   })
 );
